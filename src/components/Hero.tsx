@@ -2,8 +2,9 @@ import { portfolioConfig } from "../portfolio.data";
 import styles from "./Hero.module.css";
 import { Github, Linkedin, Youtube, Code, FileText } from "lucide-react";
 import { useInView } from "react-intersection-observer";
+import type { ReactNode } from "react";
 
-const iconMap: Record<string, React.ReactNode> = {
+const iconMap: Record<string, ReactNode> = {
   Github: <Github size={24} />,
   Linkedin: <Linkedin size={24} />,
   Youtube: <Youtube size={24} />,
