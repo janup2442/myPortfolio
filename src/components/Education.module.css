@@ -1,0 +1,217 @@
+.education {
+  padding: 6rem 1.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0) 0%,
+    rgba(59, 130, 246, 0.05) 100%
+  );
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.education h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  opacity: 0;
+  color: rgb(59, 130, 246);
+}
+
+.titleVisible {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.timelineItem.visible {
+  opacity: 1;
+}
+
+.connector {
+  position: absolute;
+  left: 20px;
+  top: 60px;
+  width: 2px;
+  height: calc(100% + 2rem);
+  background: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0.5) 0%,
+    rgba(168, 85, 247, 0.5) 100%
+  );
+  z-index: 0;
+}
+
+.node {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(59, 130, 246), rgb(168, 85, 247));
+  border: 3px solid rgb(15, 23, 42);
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.timelineItem:hover .node {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.card {
+  flex: 1;
+  margin-left: 60px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+  transform: translateY(-4px);
+}
+
+.card.expanded {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.15);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: rgb(226, 232, 240);
+}
+
+.school {
+  margin: 0.25rem 0 0;
+  color: rgb(59, 130, 246);
+  font-weight: 500;
+}
+
+.field {
+  margin: 0.25rem 0 0;
+  color: rgb(148, 163, 184);
+  font-size: 0.9rem;
+}
+
+.dates {
+  white-space: nowrap;
+  color: rgb(148, 163, 184);
+  font-size: 0.9rem;
+  padding-top: 0.25rem;
+}
+
+.cardContent {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.description {
+  color: rgb(203, 213, 225);
+  margin: 0 0 1rem;
+  line-height: 1.7;
+}
+
+.achievements {
+  margin-top: 1rem;
+}
+
+.achievements h4 {
+  font-size: 0.95rem;
+  color: rgb(59, 130, 246);
+  margin-bottom: 0.75rem;
+}
+
+.achievements ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.achievements li {
+  padding-left: 1.5rem;
+  position: relative;
+  color: rgb(148, 163, 184);
+  font-size: 0.95rem;
+}
+
+.achievements li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: rgb(168, 85, 247);
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .education {
+    padding: 4rem 1rem;
+  }
+
+  .education h2 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .timelineItem {
+    gap: 1rem;
+  }
+
+  .node {
+    width: 32px;
+    height: 32px;
+    left: 5px;
+  }
+
+  .card {
+    margin-left: 50px;
+    padding: 1rem;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .dates {
+    font-size: 0.85rem;
+  }
+}
